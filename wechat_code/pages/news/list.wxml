@@ -1,0 +1,22 @@
+<view class="container">
+  <view class="news-list">
+    <view class="news-item" wx:for="{{newsList}}" wx:key="id" bindtap="toDetail" data-id="{{item.id}}">
+      <image class="news-image" src="{{item.picture || '/static/news-default.png'}}" mode="aspectFill"></image>
+      <view class="news-content">
+        <text class="news-title">{{item.title}}</text>
+        <text class="news-intro">{{item.introduction || '暂无简介'}}</text>
+        <text class="news-time">📅 {{item.addtime}}</text>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{!loading && newsList.length === 0}}">
+      <view class="icon">📰</view>
+      <view class="text">暂无新闻资讯</view>
+    </view>
+
+    <view class="loading-state" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </view>
+</view>
+

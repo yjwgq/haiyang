@@ -1,0 +1,34 @@
+.cover-image {
+  width: 100%;
+  height: 400rpx;
+}
+
+.content-card {
+  background: #fff;
+  margin: 20rpx;
+  border-radius: 16rpx;
+  padding: 32rpx;
+}
+
+.news-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+  line-height: 1.4;
+}
+
+.news-time {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 32rpx;
+}
+
+.news-content {
+  font-size: 28rpx;
+  line-height: 1.8;
+  color: #666;
+}
+

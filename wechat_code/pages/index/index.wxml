@@ -1,0 +1,100 @@
+<view class="container">
+  <!-- 头部轮播 -->
+  <swiper class="banner" indicator-dots="true" autoplay="true" interval="3000" duration="500">
+    <swiper-item>
+      <view class="banner-item banner-1">
+        <text class="banner-title">智慧海洋</text>
+        <text class="banner-subtitle">Ocean Technology Platform</text>
+      </view>
+    </swiper-item>
+    <swiper-item>
+      <view class="banner-item banner-2">
+        <text class="banner-title">设备监测</text>
+        <text class="banner-subtitle">Real-time Monitoring</text>
+      </view>
+    </swiper-item>
+    <swiper-item>
+      <view class="banner-item banner-3">
+        <text class="banner-title">数据采集</text>
+        <text class="banner-subtitle">Data Collection</text>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 用户欢迎 -->
+  <view class="user-welcome" wx:if="{{userInfo}}">
+    <view class="welcome-left">
+      <text class="greeting">👋 你好，{{userInfo.xingming || userInfo.zhanghao || userInfo.username}}</text>
+      <text class="tip">欢迎使用智慧海洋管理系统</text>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-grid">
+    <view class="menu-item" bindtap="toDevices">
+      <view class="menu-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+        <text>🔬</text>
+      </view>
+      <text class="menu-text">设备管理</text>
+    </view>
+
+    <view class="menu-item" bindtap="toBooking">
+      <view class="menu-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+        <text>📅</text>
+      </view>
+      <text class="menu-text">任务预约</text>
+    </view>
+
+    <view class="menu-item" bindtap="toRecord">
+      <view class="menu-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+        <text>📊</text>
+      </view>
+      <text class="menu-text">观测记录</text>
+    </view>
+
+    <view class="menu-item" bindtap="toNews">
+      <view class="menu-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+        <text>📰</text>
+      </view>
+      <text class="menu-text">资讯中心</text>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick-access">
+    <view class="section-title">
+      <text class="title-text">快捷入口</text>
+      <text class="title-line"></text>
+    </view>
+
+    <view class="access-list">
+      <view class="access-item" bindtap="toDevices">
+        <view class="access-icon">🔬</view>
+        <view class="access-info">
+          <text class="access-title">浏览设备</text>
+          <text class="access-desc">查看海洋监测设备</text>
+        </view>
+        <text class="access-arrow">›</text>
+      </view>
+
+      <view class="access-item" bindtap="toBooking" wx:if="{{userInfo}}">
+        <view class="access-icon">📅</view>
+        <view class="access-info">
+          <text class="access-title">我的预约</text>
+          <text class="access-desc">管理设备预约</text>
+        </view>
+        <text class="access-arrow">›</text>
+      </view>
+
+      <view class="access-item" bindtap="toNews">
+        <view class="access-icon">📰</view>
+        <view class="access-info">
+          <text class="access-title">最新资讯</text>
+          <text class="access-desc">获取行业动态</text>
+        </view>
+        <text class="access-arrow">›</text>
+      </view>
+    </view>
+  </view>
+</view>
+

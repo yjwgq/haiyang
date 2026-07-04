@@ -1,0 +1,51 @@
+<view class="container" wx:if="{{device}}">
+  <!-- 设备图片 -->
+  <image 
+    class="device-image" 
+    src="{{device.pictures || '/static/device-default.png'}}" 
+    mode="aspectFill"
+  ></image>
+
+  <!-- 设备基本信息 -->
+  <view class="info-card">
+    <view class="device-header">
+      <text class="device-name">{{device.deviceName}}</text>
+      <view class="device-status {{device.deviceStatus === '正常' ? 'status-normal' : 'status-maintenance'}}">
+        {{device.deviceStatus}}
+      </view>
+    </view>
+
+    <view class="info-list">
+      <view class="info-item">
+        <text class="label">设备编码</text>
+        <text class="value">{{device.deviceCode}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">设备位置</text>
+        <text class="value">{{device.deviceLocation || '暂无'}}</text>
+      </view>
+      <view class="info-item" wx:if="{{device.model}}">
+        <text class="label">设备型号</text>
+        <text class="value">{{device.model}}</text>
+      </view>
+      <view class="info-item" wx:if="{{device.description}}">
+        <text class="label">设备说明</text>
+        <text class="value desc">{{device.description}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="action-btn primary" bindtap="handleBooking">
+      <text class="icon">📅</text>
+      <text>预约使用</text>
+    </button>
+  </view>
+</view>
+
+<!-- 加载中 -->
+<view class="loading-state" wx:if="{{loading}}">
+  <text>加载中...</text>
+</view>
+

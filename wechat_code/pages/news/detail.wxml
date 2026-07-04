@@ -1,0 +1,13 @@
+<view class="container" wx:if="{{news}}">
+  <image class="cover-image" src="{{news.picture}}" mode="aspectFill"></image>
+  <view class="content-card">
+    <text class="news-title">{{news.title}}</text>
+    <text class="news-time">📅 {{news.addtime}}</text>
+    <rich-text class="news-content" nodes="{{news.content}}"></rich-text>
+  </view>
+</view>
+
+<view class="loading-state" wx:if="{{loading}}">
+  <text>加载中...</text>
+</view>
+

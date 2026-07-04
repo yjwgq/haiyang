@@ -1,0 +1,29 @@
+<view class="container">
+  <view class="form-card">
+    <view class="form-item">
+      <text class="label">设备编码</text>
+      <input class="input" value="{{form.deviceCode}}" disabled />
+    </view>
+    <view class="form-item">
+      <text class="label">预约时段</text>
+      <input class="input" placeholder="请输入预约时段" value="{{form.timeWindow}}" bindinput="onTimeWindowInput" />
+    </view>
+    <view class="form-item">
+      <text class="label">开始时间</text>
+      <picker mode="date" value="{{form.startTime}}" bindchange="onStartTimeChange">
+        <input class="input" placeholder="选择开始时间" value="{{form.startTime}}" disabled />
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="label">结束时间</text>
+      <picker mode="date" value="{{form.endTime}}" bindchange="onEndTimeChange">
+        <input class="input" placeholder="选择结束时间" value="{{form.endTime}}" disabled />
+      </picker>
+    </view>
+
+    <button class="submit-btn" bindtap="handleSubmit" loading="{{submitting}}">
+      {{submitting ? '提交中...' : '提交预约'}}
+    </button>
+  </view>
+</view>
+

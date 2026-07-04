@@ -1,0 +1,25 @@
+<view class="container">
+  <view class="record-list">
+    <view class="record-item" wx:for="{{recordList}}" wx:key="id">
+      <view class="record-header">
+        <text class="device-code">{{item.deviceCode}}</text>
+        <text class="duration">{{item.durationMin}} 分钟</text>
+      </view>
+      <view class="record-info">
+        <text class="info-row">📅 {{item.beginTime}}</text>
+        <text class="info-row">📅 {{item.finishTime}}</text>
+        <text class="info-row" wx:if="{{item.remark}}">📝 {{item.remark}}</text>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{!loading && recordList.length === 0}}">
+      <view class="icon">📊</view>
+      <view class="text">暂无观测记录</view>
+    </view>
+
+    <view class="loading-state" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </view>
+</view>
+

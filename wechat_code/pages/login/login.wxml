@@ -1,0 +1,46 @@
+<view class="login-container">
+  <view class="login-header">
+    <image class="logo" src="/static/logo.png" mode="aspectFit"></image>
+    <text class="title">智慧海洋</text>
+    <text class="subtitle">Ocean Technology Innovation</text>
+  </view>
+
+  <view class="login-form">
+    <view class="form-item">
+      <view class="label">
+        <text class="icon">👤</text>
+        <text>账号</text>
+      </view>
+      <input 
+        class="input" 
+        type="text" 
+        placeholder="请输入账号"
+        value="{{zhanghao}}"
+        bindinput="onZhanghaoInput"
+      />
+    </view>
+
+    <view class="form-item">
+      <view class="label">
+        <text class="icon">🔒</text>
+        <text>密码</text>
+      </view>
+      <input 
+        class="input" 
+        type="password" 
+        placeholder="请输入密码"
+        value="{{mima}}"
+        bindinput="onMimaInput"
+      />
+    </view>
+
+    <button class="login-btn" bindtap="handleLogin" loading="{{loading}}">
+      {{loading ? '登录中...' : '登录'}}
+    </button>
+  </view>
+
+  <view class="tips">
+    <text>💡 测试账号: user1 / 密码: 123456</text>
+  </view>
+</view>
+

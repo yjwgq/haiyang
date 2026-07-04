@@ -1,0 +1,25 @@
+<view class="container">
+  <view class="booking-list">
+    <view class="booking-item" wx:for="{{bookingList}}" wx:key="id">
+      <view class="booking-header">
+        <text class="device-code">{{item.deviceCode}}</text>
+        <view class="status {{item.statusClass}}">{{item.status}}</view>
+      </view>
+      <view class="booking-info">
+        <text class="info-row">⏰ {{item.timeWindow}}</text>
+        <text class="info-row">📅 {{item.startTime}}</text>
+        <text class="info-row">👤 {{item.realname}}</text>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{!loading && bookingList.length === 0}}">
+      <view class="icon">📝</view>
+      <view class="text">暂无预约记录</view>
+      <button class="empty-btn" bindtap="toDeviceList">去预约设备</button>
+    </view>
+
+    <view class="loading-state" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </view>
+</view>
